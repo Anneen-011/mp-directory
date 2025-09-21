@@ -1,0 +1,211 @@
+:root {
+  /* Font & Typography */
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  /* Minimal & Modern Color Palette */
+  --color-bg: #f5f6fa;            /* Main background */
+  --color-card: #ffffff;           /* Card background */
+  --color-text: #1e293b;           /* Primary text */
+  --color-text-muted: #64748b;     /* Secondary/Gray text */
+  --color-primary: #4f46e5;        /* Accent blue/purple */
+  --color-primary-hover: #4338ca;
+  --color-border: #e2e8f0;         /* Borders */
+  --color-button-bg: #4f46e5;
+  --color-button-hover: #4338ca;
+  --color-input-bg: #ffffff;
+  --color-input-border: #cbd5e1;
+
+  color-scheme: light;
+}
+
+/* Body */
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-smooth: always;
+  padding: 2rem 1rem;
+}
+
+/* Headings */
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  text-align: center;
+  margin: 1.2rem 0 0.6rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* Paragraph */
+p {
+  margin: 0.5em 0;
+  color: var(--color-text-muted);
+}
+
+/* Links */
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+/* Buttons */
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 0.65em 1.3em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: var(--color-button-bg);
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+button:hover {
+  background-color: var(--color-button-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+button:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Form Inputs */
+input, select, textarea {
+  border-radius: 8px;
+  border: 1px solid var(--color-input-border);
+  padding: 0.6em 1em;
+  font-size: 1em;
+  background-color: var(--color-input-bg);
+  color: var(--color-text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 8px rgba(79,70,229,0.3);
+}
+
+/* Card */
+.card {
+  background-color: var(--color-card);
+  border-radius: 20px;
+  padding: 2em;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Section Titles */
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-align: left;
+  border-bottom: 2px solid var(--color-border);
+  padding-bottom: 0.5rem;
+}
+
+/* Work History & Portfolio Container */
+.work-history,
+.portfolio {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* spacing ระหว่างรายการ */
+  margin-bottom: 2.5rem;
+}
+
+/* Each Item Card */
+.work-history .item,
+.portfolio .item {
+  background-color: var(--color-card);
+  border-radius: 16px;
+  padding: 1.5em;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.work-history .item:hover,
+.portfolio .item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+/* Item Header (ตำแหน่ง / ชื่อโครงการ) */
+.item h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: var(--color-text);
+}
+
+/* Item Subtitle (บริษัท / ปี / ลิงก์) */
+.item .subtitle {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.8rem;
+}
+
+/* Item Description */
+.item p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* Links inside items */
+.item a {
+  color: var(--color-primary);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.item a:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #121212;
+    --color-card: #1e1e2f;
+    --color-text: #e0e7ff;
+    --color-text-muted: #a1a9c0;
+    --color-input-bg: #1e1e2f;
+    --color-input-border: #374151;
+    --color-button-bg: #4f46e5;
+    --color-button-hover: #4338ca;
+  }
+}
